@@ -1,0 +1,84 @@
+﻿/* -- WhatsApp Event to Calendar - Content Script Styles -- */
+
+/* Floating calendar button on message hover */
+.wa2cal-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  pointer-events: none;
+  background: rgba(59, 130, 246, 0.9);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  line-height: 1;
+}
+
+.wa2cal-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wa2cal-btn:hover {
+  background: rgba(37, 99, 235, 1);
+  transform: scale(1.08) !important;
+}
+
+.wa2cal-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Show button when message row is hovered */
+.wa2cal-msg-hover .wa2cal-btn {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Selection indicator */
+.wa2cal-selected {
+  outline: 2px solid rgba(59, 130, 246, 0.5) !important;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Toast notification */
+.wa2cal-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #18181b;
+  color: #fafafa;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  z-index: 99999;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border: 1px solid #27272a;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wa2cal-toast.show {
+  transform: translateX(-50%) translateY(0);
+}

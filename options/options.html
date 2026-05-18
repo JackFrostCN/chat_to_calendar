@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, initial-scale=1.0">
+  <title>Settings - WhatsApp Event to Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+      </div>
+      <div>
+        <h1>WhatsApp Event to Calendar</h1>
+        <p>Extension Settings</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>
+        <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        Gemini API Key
+      </h2>
+      <p class="card-desc">Required for AI-powered event extraction from text and images. Your key is stored locally and never shared.</p>
+      <div class="input-group">
+        <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key here">
+        <button id="toggleKey" class="btn-icon-sm" title="Show/hide key">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div id="keyStatus" class="status"></div>
+      <div class="actions">
+        <button id="saveKeyBtn" class="btn btn-primary">Save Key</button>
+        <a href="https://aistudio.google.com/apikey" target="_blank" class="btn btn-link">Get free API key →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        Preferences
+      </h2>
+      <div class="toggle-group">
+        <div class="toggle-info">
+          <strong>Floating Button</strong>
+          <p>Show the calendar icon when hovering over WhatsApp messages.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleFloatingBtn" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-group">
+        <div class="toggle-info">
+          <strong>Right-Click Menu</strong>
+          <p>Add "Extract Event to Calendar" to the browser context menu.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleContextMenu" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        How to Use
+      </h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Open WhatsApp Web</strong>
+            <p>Go to <a href="https://web.whatsapp.com" target="_blank">web.whatsapp.com</a> in your browser</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Hover over any message</strong>
+            <p>A calendar button will appear - click it to capture the message</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Click the extension icon</strong>
+            <p>Review the AI-extracted event details, edit if needed</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <strong>Add to Calendar</strong>
+            <p>Choose Google or Outlook - your calendar opens with everything pre-filled!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-muted">
+      <p class="version">WhatsApp Event to Calendar v1.0.0</p>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

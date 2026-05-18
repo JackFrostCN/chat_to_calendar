@@ -1,0 +1,96 @@
+﻿<!-- Run this file in a browser to generate PNG icons, then save them -->
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<script>
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const s = size / 128; // scale factor
+
+  // Background rounded rect
+  ctx.fillStyle = '#1e1e2e';
+  roundRect(ctx, 0, 0, size, size, 24 * s);
+  ctx.fill();
+
+  // Calendar body
+  ctx.fillStyle = '#ffffff';
+  roundRect(ctx, 24 * s, 32 * s, 80 * s, 72 * s, 8 * s);
+  ctx.fill();
+
+  // Calendar header (green)
+  ctx.fillStyle = '#25D366';
+  ctx.beginPath();
+  ctx.moveTo((24 + 8) * s, 32 * s);
+  ctx.lineTo((104 - 8) * s, 32 * s);
+  ctx.quadraticCurveTo(104 * s, 32 * s, 104 * s, (32 + 8) * s);
+  ctx.lineTo(104 * s, 52 * s);
+  ctx.lineTo(24 * s, 52 * s);
+  ctx.lineTo(24 * s, (32 + 8) * s);
+  ctx.quadraticCurveTo(24 * s, 32 * s, (24 + 8) * s, 32 * s);
+  ctx.fill();
+
+  // Calendar hooks
+  ctx.strokeStyle = '#25D366';
+  ctx.lineWidth = 4 * s;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(44 * s, 26 * s);
+  ctx.lineTo(44 * s, 38 * s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(84 * s, 26 * s);
+  ctx.lineTo(84 * s, 38 * s);
+  ctx.stroke();
+
+  // Plus sign
+  ctx.strokeStyle = '#25D366';
+  ctx.lineWidth = 5 * s;
+  ctx.beginPath();
+  ctx.moveTo(64 * s, 62 * s);
+  ctx.lineTo(64 * s, 92 * s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(49 * s, 77 * s);
+  ctx.lineTo(79 * s, 77 * s);
+  ctx.stroke();
+
+  return canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+[16, 48, 128].forEach(size => {
+  const dataUrl = generateIcon(size);
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  img.style.margin = '10px';
+  img.style.border = '1px solid #333';
+  document.body.appendChild(img);
+
+  const link = document.createElement('a');
+  link.href = dataUrl;
+  link.download = `icon${size}.png`;
+  link.textContent = `Download icon${size}.png`;
+  link.style.display = 'block';
+  link.style.margin = '5px 10px';
+  document.body.appendChild(link);
+});
+</script>
+</body>
+</html>
