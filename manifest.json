@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WhatsApp Event to Calendar",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Extract events from WhatsApp messages (text & images) and add them to Google or Microsoft Calendar instantly.",
   "permissions": [
     "storage",
@@ -29,9 +29,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://web.whatsapp.com/*"],
-      "js": ["content/content.js"],
-      "css": ["content/content.css"],
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
       "run_at": "document_idle"
     }
   ],

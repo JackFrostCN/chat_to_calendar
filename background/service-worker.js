@@ -3,6 +3,15 @@
  * Handles context menu, message routing, and data storage
  */
 
+function openFallbackWindow() {
+  chrome.windows.create({
+    url: 'popup/popup.html',
+    type: 'popup',
+    width: 420,
+    height: 600
+  });
+}
+
 function updateContextMenu(enabled) {
   if (enabled !== false) {
     chrome.contextMenus.create({
@@ -57,6 +66,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
       });
     });
+
+    // Try to open the popup automatically
+    if (chrome.action && chrome.action.openPopup) {
+      chrome.action.openPopup().catch((err) => {
+        console.warn("Could not open popup directly, falling back to window:", err);
+        openFallbackWindow();
+      });
+    } else {
+      openFallbackWindow();
+    }
+
     sendResponse({ success: true });
   } else if (msg.type === 'UPDATE_CONTEXT_MENU') {
     updateContextMenu(msg.enabled);

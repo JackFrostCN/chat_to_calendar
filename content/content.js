@@ -139,7 +139,7 @@
         type: 'EXTRACT_EVENT',
         data: { text, image: images[0] || null, timestamp: Date.now() }
       });
-      showToast('✅ Captured! Click extension icon to continue.', 'success');
+      showToast('✅ Captured! Opening calendar...', 'success');
     } catch (err) {
       showToast('❌ Failed to extract', 'error');
     }
@@ -201,7 +201,7 @@
           }
           if (!text && !image) { showToast('❌ Hover over a message first', 'error'); sendResponse({ success: false }); return; }
           chrome.runtime.sendMessage({ type: 'EXTRACT_EVENT', data: { text, image, timestamp: Date.now() } });
-          showToast('✅ Captured! Click extension icon.', 'success');
+          showToast('✅ Captured! Opening calendar...', 'success');
           sendResponse({ success: true });
         })();
         return true;
